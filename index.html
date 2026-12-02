@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Paresh Cutter - local video splitter">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>Paresh Cutter</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="logo">✂</div>
+      <div><h1>Paresh Cutter</h1><p>Fast Video Splitter · Local Processing</p></div>
+      <span class="tag">FREE</span>
+    </header>
+
+    <section class="panel">
+      <h2>1. Video चुनें</h2>
+      <label class="filebox">
+        <input id="videoFile" type="file" accept="video/*">
+        <span>＋ वीडियो चुनने के लिए टैप करें</span>
+        <small id="fileInfo">MP4 वीडियो से शुरुआत करें। पहले छोटी टेस्ट वीडियो आज़माएँ।</small>
+      </label>
+    </section>
+
+    <section class="panel">
+      <h2>2. Part की लंबाई चुनें</h2>
+      <div class="choices">
+        <button data-seconds="60" class="choice">60 Sec</button>
+        <button data-seconds="90" class="choice">90 Sec</button>
+        <button data-seconds="120" class="choice active">2 Min</button>
+        <button data-seconds="180" class="choice">3 Min</button>
+        <button data-seconds="240" class="choice">4 Min</button>
+        <button data-seconds="600" class="choice">10 Min</button>
+      </div>
+      <label class="custom">या अपनी लंबाई (सेकंड में)
+        <input id="customSeconds" type="number" min="1" max="3600" placeholder="जैसे 150">
+      </label>
+      <p class="hint">Fast Cut: वीडियो दोबारा encode नहीं होगी। इसलिए कुछ पार्ट का कट keyframe के पास हो सकता है; हर बार बिल्कुल सटीक सेकंड की गारंटी नहीं।</p>
+    </section>
+
+    <section class="panel">
+      <h2>3. Processing</h2>
+      <div class="statusrow"><span id="status">तैयार</span><strong id="percent">0%</strong></div>
+      <progress id="progress" max="100" value="0"></progress>
+      <div class="statusrow smallrow"><span id="partInfo">अभी कोई काम शुरू नहीं हुआ</span><span id="timeInfo">समय: --</span></div>
+      <button id="startBtn" class="start" disabled>START CUTTING</button>
+      <button id="cancelBtn" class="cancel" disabled>रोकें</button>
+      <div id="results" class="results"></div>
+      <p class="hint">यह ब्राउज़र में ही प्रोसेस करता है। वीडियो किसी सर्वर पर अपलोड नहीं होती। स्क्रीन बंद करने या ब्राउज़र बंद करने पर काम रुक सकता है।</p>
+    </section>
+    <footer>Paresh Cutter · शुरुआती टेस्ट बिल्ड</footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
