@@ -76,13 +76,30 @@ startBtn.addEventListener("click", async () => {
     $("status").textContent = "वीडियो लोड हो रही है…";
     const inputName = "source.mp4";
     await ffmpeg.writeFile(inputName, await fetchFile(file));
-    const probeExit = await ffmpeg.ffprobe([
-  "-v", "error",
-  "-show_entries", "format=duration",
-  "-of", "default=noprint_wrappers=1:nokey=1",
-  inputName,
-  "-o", "duration.txt"
-]);
+    let probeLog = "";
+
+const logHandler = ({ message }) => {
+  probeLog += message + "\n";
+};
+
+ffmpeg.on("log", logHandler);
+
+await ffmpeg.exec(["-i", inputName]);
+
+ffmpeg.off("log", logHandler);
+
+const match = probeLog.match(
+  /Duration:\s*(\d{2}):(\d{2}):(\d{2}(?:\.\d+)?)/
+);
+
+if (!match) {
+  throw new Error("वीडियो की अवधि नहीं पढ़ी जा सकी");
+}
+
+const duration =
+  Number(match[1]) * 3600 +
+  Number(match[2]) * 60 +
+  Number(match[3]);
 if (probeExit !== 0) {
   throw new Error("FFmpeg वीडियो की अवधि नहीं पढ़ पाया");
 }
