@@ -56,11 +56,10 @@ async function loadEngine() {
     const overall = totalParts ? ((currentPart - 1 + Math.max(0, Math.min(1,p))) / totalParts) * 100 : 0;
     setProgress(overall);
   });  
-  const base = "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd";
+  const base = "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd";
 await ffmpeg.load({
   coreURL: await toBlobURL(`${base}/ffmpeg-core.js`, "text/javascript"),
-wasmURL: await toBlobURL(`${base}/ffmpeg-core.wasm`, "application/wasm"),
-  classWorkerURL: new URL("./ffmpeg/worker.js", window.location.href).href
+  wasmURL: await toBlobURL(`${base}/ffmpeg-core.wasm`, "application/wasm")
 });
 }
 startBtn.addEventListener("click", async () => {
