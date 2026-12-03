@@ -20,11 +20,13 @@
 
     <section class="panel">
       <h2>1. Video चुनें</h2>
-      <label class="filebox">
-        <input id="videoFile" type="file" accept="video/*">
-        <span>＋ वीडियो चुनने के लिए टैप करें</span>
-        <small id="fileInfo">MP4 वीडियो से शुरुआत करें। पहले छोटी टेस्ट वीडियो आज़माएँ।</small>
-      </label>
+      <div class="filebox">
+  <input id="videoFile" type="file" accept="video/mp4,video/*">
+  <button type="button" onclick="document.getElementById('videoFile').click()">
+    ＋ वीडियो चुनें
+  </button>
+  <small id="fileInfo">अभी कोई वीडियो नहीं चुनी गई।</small>
+      </div>
     </section>
 
     <section class="panel">
