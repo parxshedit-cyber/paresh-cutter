@@ -29,11 +29,21 @@ $("customSeconds").addEventListener("input", e => {
     selectedSeconds = Math.min(3600, Math.floor(n));
   }
 });
+
 fileInput.addEventListener("change", () => {
-  const f = fileInput.files[0];
-  if (!f) return;
-  $("fileInfo").textContent = `${f.name} · ${(f.size/1024/1024).toFixed(1)} MB`;
+  const f = fileInput.files && fileInput.files[0];
+
+  if (!f) {
+    $("fileInfo").textContent = "कोई वीडियो नहीं चुनी गई।";
+    startBtn.disabled = true;
+    return;
+  }
+
+  $("fileInfo").textContent =
+    `✅ ${f.name} · ${(f.size / 1024 / 1024).toFixed(1)} MB`;
+
   startBtn.disabled = false;
+  $("status").textContent = "वीडियो सफलतापूर्वक चुनी गई है।";
 });
 function formatTime(seconds) {
   if (!Number.isFinite(seconds) || seconds < 0) return "--";
