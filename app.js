@@ -19,17 +19,8 @@ document.querySelectorAll(".choice").forEach(btn => {
     document.querySelectorAll(".choice").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     selectedSeconds = Number(btn.dataset.seconds);
-    $("customSeconds").value = "";
   });
 });
-$("customSeconds").addEventListener("input", e => {
-  const n = Number(e.target.value);
-  if (n > 0) {
-    document.querySelectorAll(".choice").forEach(b => b.classList.remove("active"));
-    selectedSeconds = Math.min(3600, Math.floor(n));
-  }
-});
-
 fileInput.addEventListener("change", () => {
   const f = fileInput.files && fileInput.files[0];
 
@@ -68,16 +59,11 @@ async function loadEngine() {
   
 
   const base = "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd";
-
-  await ffmpeg.load({
-    coreURL: await toBlobURL(`${base}/ffmpeg-core.js`, "text/javascript"),
-    wasmURL: await toBlobURL(`${base}/ffmpeg-core.wasm`, "application/wasm"),
-    classWorkerURL: new URL("./ffmpeg/worker.js", window.location.href).href
-  });
-}
+await ffmpeg.load({
   coreURL: await toBlobURL(`${base}/ffmpeg-core.js`, "text/javascript"),
   wasmURL: await toBlobURL(`${base}/ffmpeg-core.wasm`, "application/wasm"),
   classWorkerURL: new URL("./ffmpeg/worker.js", window.location.href).href
+});
 }
 startBtn.addEventListener("click", async () => {
   const file = fileInput.files[0];
