@@ -66,10 +66,6 @@ await ffmpeg.load({
 startBtn.addEventListener("click", async () => {
   const file = fileInput.files[0];
   if (!file) return;
-  if (file.size > 700 * 1024 * 1024) {
-    alert("इस शुरुआती ब्राउज़र बिल्ड में 700 MB से बड़ी फाइल सपोर्टेड नहीं मानी गई है। बड़ी फाइलों के लिए आगे अलग streaming/native तरीका बनाएँगे।");
-    return;
-  }
   stopRequested = false;
   results.innerHTML = "";
   startBtn.disabled = true;
