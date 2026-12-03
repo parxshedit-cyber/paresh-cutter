@@ -37,9 +37,13 @@
         <button data-seconds="240" class="choice">4 Min</button>
         <button data-seconds="600" class="choice">10 Min</button>
       </div>
-      <label class="custom">या अपनी लंबाई (सेकंड में)
-        <input id="customSeconds" type="number" min="1" max="3600" placeholder="जैसे 150">
-      </label>
+      <div class="filebox">
+  <input id="videoFile" type="file" accept="video/mp4,video/*">
+  <button type="button" onclick="document.getElementById('videoFile').click()">
+    ＋ वीडियो चुनें
+  </button>
+  <small id="fileInfo">अभी कोई वीडियो नहीं चुनी गई।</small>
+      </div>
       <p class="hint">Fast Cut: वीडियो दोबारा encode नहीं होगी। इसलिए कुछ पार्ट का कट keyframe के पास हो सकता है; हर बार बिल्कुल सटीक सेकंड की गारंटी नहीं।</p>
     </section>
 
