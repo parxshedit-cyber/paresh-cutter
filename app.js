@@ -76,7 +76,8 @@ startBtn.addEventListener("click", async () => {
     $("status").textContent = "वीडियो लोड हो रही है…";
     const inputName = "source.mp4";
     await ffmpeg.writeFile(inputName, await fetchFile(file));
-    let probeLog = "";
+   
+let probeLog = "";
 
 const logHandler = ({ message }) => {
   probeLog += message + "\n";
@@ -100,14 +101,7 @@ const duration =
   Number(match[1]) * 3600 +
   Number(match[2]) * 60 +
   Number(match[3]);
-if (probeExit !== 0) {
-  throw new Error("FFmpeg वीडियो की अवधि नहीं पढ़ पाया");
-}
-const durationText = new TextDecoder().decode(
-  await ffmpeg.readFile("duration.txt")
-).trim();
-const duration = Number(durationText);
-await ffmpeg.deleteFile("duration.txt");
+
 if (!Number.isFinite(duration) || duration <= 0) {
   throw new Error("वीडियो की अवधि गलत मिली");
 }
