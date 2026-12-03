@@ -56,12 +56,18 @@ async function loadEngine() {
     setProgress(overall);
   });  
   
-const base = "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd";
+
+  const base = "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd";
+
   await ffmpeg.load({
+    coreURL: await toBlobURL(`${base}/ffmpeg-core.js`, "text/javascript"),
+    wasmURL: await toBlobURL(`${base}/ffmpeg-core.wasm`, "application/wasm"),
+    classWorkerURL: new URL("./ffmpeg/worker.js", window.location.href).href
+  });
+}
   coreURL: await toBlobURL(`${base}/ffmpeg-core.js`, "text/javascript"),
   wasmURL: await toBlobURL(`${base}/ffmpeg-core.wasm`, "application/wasm"),
-  classWorkerURL: new URL("./ffmpeg/worker.js", import.meta.url).href
-});
+  classWorkerURL: new URL("./ffmpeg/worker.js", window.location.href).href
 }
 startBtn.addEventListener("click", async () => {
   const file = fileInput.files[0];
